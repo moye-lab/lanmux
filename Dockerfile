@@ -40,7 +40,7 @@ COPY scripts/asset-checksums.sha256 /tmp/asset-checksums.sha256
 RUN apk add --no-cache curl tar ca-certificates     && mkdir -p /assets/ui     && MIRROR="${GITHUB_MIRROR%/}"     && PREFIX="${MIRROR:+${MIRROR}/}"     && echo "Downloading Geodata..."     && curl -fsSL --retry 3 "${PREFIX}https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geoip.dat" -o /assets/geoip.dat     && curl -fsSL --retry 3 "${PREFIX}https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geosite.dat" -o /assets/geosite.dat     && curl -fsSL --retry 3 "${PREFIX}https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/country.mmdb" -o /assets/country.mmdb     && echo "Downloading metacubexd v${METACUBEXD_VERSION}..."     && curl -fsSL --retry 3 "${PREFIX}https://github.com/MetaCubeX/metacubexd/releases/download/v${METACUBEXD_VERSION}/compressed-dist.tgz" -o /assets/compressed-dist.tgz     && echo "Verifying SHA256 against scripts/asset-checksums.sha256..."     && grep -E ' (geoip\.dat|geosite\.dat|country\.mmdb|compressed-dist\.tgz)$' /tmp/asset-checksums.sha256 > /tmp/assets.sha256     && test "$(wc -l < /tmp/assets.sha256)" = "4"     && (cd /assets && sha256sum -c /tmp/assets.sha256)     && mv /assets/geoip.dat /assets/GeoIP.dat && mv /assets/geosite.dat /assets/GeoSite.dat && mv /assets/country.mmdb /assets/Country.mmdb     && tar -xzf /assets/compressed-dist.tgz -C /assets/ui     && test -f /assets/ui/index.html     && rm -f /assets/compressed-dist.tgz /tmp/assets.sha256
 
 # --- Stage 3: Final All-in-One runtime image ---------------------------------
-FROM python:3.12-slim
+FROM python:3.15-slim
 
 ARG PIP_INDEX_URL=""
 
